@@ -1,0 +1,146 @@
+[
+  {
+    "id": "T01",
+    "area": "Windows build",
+    "input": "g++ -std=c++17 -Wall -Wextra main.cpp -static -o other/bin/main.exe",
+    "expected": "Successful compilation",
+    "actual": "Exit code 0; no compiler diagnostics",
+    "result": "PASS"
+  },
+  {
+    "id": "T02",
+    "area": "Authentication",
+    "input": "Professor password: wrong, then 123456",
+    "expected": "Reject wrong password; allow correct password",
+    "actual": "Incorrect login, followed by PROFESSOR menu",
+    "result": "PASS"
+  },
+  {
+    "id": "T03",
+    "area": "Unique student ID",
+    "input": "Add 91001 twice",
+    "expected": "Second insertion rejected",
+    "actual": "ID must be unique; one stored student",
+    "result": "PASS"
+  },
+  {
+    "id": "T04",
+    "area": "Grade validation",
+    "input": "-3, 101, abc, 85.5",
+    "expected": "Reject all four inputs",
+    "actual": "Invalid grade printed four times; no invalid score saved",
+    "result": "PASS"
+  },
+  {
+    "id": "T05",
+    "area": "Grade boundaries and average",
+    "input": "Grades 0 and 100",
+    "expected": "Accept both; average 50.00",
+    "actual": "Two stored grades; Average: 50.00",
+    "result": "PASS"
+  },
+  {
+    "id": "T06",
+    "area": "Persistence and student login",
+    "input": "Restart; ID 91001 / password 123",
+    "expected": "Saved grades reload in student view",
+    "actual": "Calculus 0 and 100 loaded after restart",
+    "result": "PASS"
+  },
+  {
+    "id": "T07",
+    "area": "Calendar validation",
+    "input": "Attendance date 2026-02-30",
+    "expected": "Reject nonexistent date",
+    "actual": "Invalid date; no attendance saved",
+    "result": "PASS"
+  },
+  {
+    "id": "T08",
+    "area": "Windows line endings",
+    "input": "Valid data file using CRLF",
+    "expected": "Read names and grades correctly",
+    "actual": "Transferred Student and Calculus 88 loaded",
+    "result": "PASS"
+  },
+  {
+    "id": "T09",
+    "area": "Corrupt-file protection",
+    "input": "Data file: broken register",
+    "expected": "Stop without overwriting file",
+    "actual": "Exit code 1; Cannot read message; original bytes retained",
+    "result": "PASS"
+  },
+  {
+    "id": "T10",
+    "area": "Session access",
+    "input": "GET /api/state without sign-in",
+    "expected": "401 Unauthorized",
+    "actual": "HTTP 401",
+    "result": "PASS"
+  },
+  {
+    "id": "T11",
+    "area": "Student create and edit",
+    "input": "Add 91002, rename to Malika Yusupova",
+    "expected": "Student created; name updated",
+    "actual": "Updated name returned by API and stored in file",
+    "result": "PASS"
+  },
+  {
+    "id": "T12",
+    "area": "Grades in three subjects",
+    "input": "Add 95, 88, 90; edit Computer Engineering to 92",
+    "expected": "One grade per named subject; edited score 92",
+    "actual": "Scores 95, 92, 90 persisted",
+    "result": "PASS"
+  },
+  {
+    "id": "T13",
+    "area": "Attendance update",
+    "input": "Same ID/date/subject: Present, then Late",
+    "expected": "Replace status; avoid duplicate record",
+    "actual": "One attendance record with status Late",
+    "result": "PASS"
+  },
+  {
+    "id": "T14",
+    "area": "Student permissions",
+    "input": "Student 91001 reads state and requests deletion",
+    "expected": "Own record only; deny mutation",
+    "actual": "One matching record returned; deletion HTTP 403",
+    "result": "PASS"
+  },
+  {
+    "id": "T15",
+    "area": "Stale changes",
+    "input": "Update using an outdated revision",
+    "expected": "Reject stale request",
+    "actual": "HTTP 409; student unchanged",
+    "result": "PASS"
+  },
+  {
+    "id": "T16",
+    "area": "Record deletion",
+    "input": "Remove one grade, attendance record and student",
+    "expected": "Only requested records removed",
+    "actual": "One student remains with two grades and no attendance",
+    "result": "PASS"
+  },
+  {
+    "id": "T17",
+    "area": "Browser workflow",
+    "input": "Sign in as both roles; open grades and attendance",
+    "expected": "Three subjects; student has no edit controls; pages render",
+    "actual": "Passed in Chrome; no uncaught page errors; screenshots saved",
+    "result": "PASS"
+  },
+  {
+    "id": "T18",
+    "area": "Mobile layout",
+    "input": "Student grades at 390 x 844",
+    "expected": "No horizontal page overflow",
+    "actual": "scrollWidth <= innerWidth",
+    "result": "PASS"
+  }
+]
