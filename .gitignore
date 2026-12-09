@@ -1,0 +1,14 @@
+other/tools/
+other/bin/
+other/run/
+other/data/students.txt
+other/data/*.tmp
+node_modules/
+.DS_Store
+._*
+*.log
+*.zip
+*.exe
+*.o
+*.obj
+.vscode/ipch/
