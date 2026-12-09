@@ -50,7 +50,7 @@ git clone https://github.com/nurik77080-prog/CAU-PROJECT-G.git
 cd CAU-PROJECT-G
 ```
 
-The older `stg-final-github.zip` is a source archive. If using that archive, extract it and enter its `stg-final` folder.
+The optional `stg-final-github.zip` is a source archive. If using that archive, extract it and enter its `stg-final` folder.
 
 ## Compile and run on Windows
 
